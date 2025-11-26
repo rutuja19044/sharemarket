@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Share Market Classes — Demo Website</title>
+  <meta name="description" content="Share market trading & investment classes — Home, About, Services, Contact, Payment integration (India + International)" />
+  <style>
+    :root{--accent:#0f4c81;--muted:#6b7280;--bg:#f7fafc}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; color:#0b1220; background:var(--bg)}
+    header{background:white;box-shadow:0 2px 10px rgba(12, 20, 30, .04);position:sticky;top:0;z-index:50}
+    .container{max-width:1100px;margin:0 auto;padding:20px}
+    nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:700;color:var(--accent);font-size:1.25rem}
+    .navlinks a{margin-left:18px;text-decoration:none;color:var(--muted)}
+    .hero{padding:60px 0;display:flex;gap:36px;align-items:center}
+    .hero-left{flex:1}
+    .hero-title{font-size:2rem;margin:0 0 12px}
+    .hero-sub{color:var(--muted);margin:0 0 18px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;background:var(--accent);color:white}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .card{background:white;padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(15,20,30,.04)}
+    section{padding:36px 0}
+    h2{margin:0 0 8px}
+    .footer{padding:28px 0;color:var(--muted);text-align:center}
+    form input, form textarea, form select{width:100%;padding:10px;border:1px solid #e6e9ee;border-radius:8px;margin:8px 0}
+    .muted{color:var(--muted)}
+    /* responsive */
+    @media(max-width:760px){.hero{flex-direction:column}.navlinks{display:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">MarketMentor</div>
+        <div class="navlinks">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#classes">Classes</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div class="hero-left">
+        <h1 class="hero-title">Learn share market trading with live coaching</h1>
+        <p class="hero-sub">Practical trading skills, portfolio-building, risk management and live market sessions — for beginners to advanced traders.</p>
+        <a class="btn" href="#classes" id="enrollBtn">View Classes & Enroll</a>
+      </div>
+      <div class="hero-right">
+        <div class="card" style="width:360px">
+          <h3 style="margin-top:0">Upcoming Batch</h3>
+          <p class="muted">Start Date: <strong>Dec 15, 2025</strong></p>
+          <p class="muted">Duration: 8 weeks · Live sessions on weekends</p>
+          <p style="margin-top:8px"><strong>Price (INR): ₹9,999</strong></p>
+          <button class="btn" id="payIndian">Pay (India)</button>
+          <button class="btn" id="payInternational" style="margin-left:8px;background:#333">Pay (International)</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p class="muted">MarketMentor is run by experienced traders with a combined 20+ years of market experience. We focus on real-world strategies, psychological discipline and long term portfolio growth.</p>
+    </section>
+
+    <section id="services">
+      <h2>Services</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Beginner Course</h3>
+          <p class="muted">Basics of markets, order types, chart reading and simple strategies.</p>
+        </div>
+        <div class="card">
+          <h3>Advanced Trading</h3>
+          <p class="muted">Options strategies, hedging, position sizing and algorithmic thinking.</p>
+        </div>
+        <div class="card">
+          <h3>Portfolio Coaching</h3>
+          <p class="muted">Construct a long-term portfolio, risk management and rebalancing guidance.</p>
+        </div>
+        <div class="card">
+          <h3>One-to-One Mentorship</h3>
+          <p class="muted">Personalized guidance and trade review sessions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="classes">
+      <h2>Classes & Pricing</h2>
+      <div class="grid">
+        <div class="card">
+          <h4>Weekend Live Batch</h4>
+          <p class="muted">8 weeks, 12 live sessions — ₹9,999 / $129</p>
+          <ul>
+            <li>Live doubt clearing</li>
+            <li>Recorded sessions</li>
+            <li>Study material & community</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Fast Track (Weekdays)</h4>
+          <p class="muted">4 weeks, 16 live sessions — ₹12,499 / $159</p>
+        </div>
+        <div class="card">
+          <h4>One-to-One</h4>
+          <p class="muted">Custom plan — contact for pricing</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact & Enquiry</h2>
+      <div class="grid">
+        <div class="card">
+          <form id="contactForm">
+            <label>Name</label>
+            <input type="text" id="name" required />
+            <label>Email</label>
+            <input type="email" id="email" required />
+            <label>Message</label>
+            <textarea id="message" rows="4"></textarea>
+            <button type="submit" class="btn">Send Message</button>
+          </form>
+        </div>
+        <div class="card">
+          <h4>Contact Info</h4>
+          <p class="muted">Email: hello@marketmentor.example</p>
+          <p class="muted">Phone: +91 90000 00000</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How Payments Work (Included)</h2>
+      <p class="muted">This demo includes two client-side flows:
+      <ol>
+        <li><strong>Indian customers:</strong> Razorpay Checkout (recommended) — we show a client-side checkout that needs a server endpoint to create an order.</li>
+        <li><strong>International customers:</strong> Stripe Checkout (recommended) — Stripe Checkout requires creating a session on your server and redirecting the buyer to Stripe's hosted page.</li>
+      </ol>
+      </p>
+
+      <div class="card">
+        <h3>Demo quick actions</h3>
+        <p class="muted">Use the buttons in the header/hero to open the payment flows. They are wired to example code below. Replace test keys and implement the server endpoints before using in production.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> MarketMentor · All rights reserved</div>
+  </footer>
+
+  <!-- Payment & Scripts -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Contact form — sends to /api/contact (server required)
+    document.getElementById('contactForm').addEventListener('submit', async function(e){
+      e.preventDefault();
+      const payload = {name:document.getElementById('name').value, email:document.getElementById('email').value, message:document.getElementById('message').value};
+      try{
+        const res = await fetch('/api/contact', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+        if(res.ok) alert('Message sent — we will contact you soon'); else alert('Failed to send. Implement /api/contact on your server.');
+      }catch(err){alert('Network error. Implement a backend for contact form.');}
+    });
+
+    // ----- Razorpay (India) client demo -----
+    // Note: Razorpay checkout requires creating an order on the server first (POST /api/create-razorpay-order)
+    // Server should return { orderId: 'order_XXX', amount: 999900 }
+    document.getElementById('payIndian').addEventListener('click', async function(){
+      // Example: request server to create order
+      try{
+        const res = await fetch('/api/create-razorpay-order', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({amount:999900, currency:'INR', receipt:'rcpt_1'})});
+        if(!res.ok) return alert('Server must implement /api/create-razorpay-order');
+        const data = await res.json();
+        // load Razorpay script dynamically
+        const script = document.createElement('script');
+        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+        document.body.appendChild(script);
+        script.onload = function(){
+          const options = {
+            key: data.razorpayKey || 'RAZORPAY_TEST_KEY', // replace on server or hardcode test key
+            amount: data.amount, // in paise e.g., 999900 paise = ₹9,999.00
+            currency: 'INR',
+            name: 'MarketMentor',
+            description: 'Course fee',
+            order_id: data.orderId, // Order ID from server
+            handler: function(response){
+              // send payment verification to server
+              fetch('/api/verify-razorpay', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(response)}).then(r=>r.ok?alert('Payment successful') : alert('Verification failed'));
+            }
+          };
+          const rzp = new Razorpay(options);
+          rzp.open();
+        }
+      }catch(err){alert('Error starting Razorpay flow — implement server endpoints.');}
+    });
+
+    // ----- Stripe (International) client demo -----
+    // Stripe Checkout requires a server that creates a Checkout Session and returns the sessionId.
+    // Example server endpoint: POST /api/create-stripe-session -> { sessionId }
+    document.getElementById('payInternational').addEventListener('click', async function(){
+      try{
+        const res = await fetch('/api/create-stripe-session', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({price:12900, currency:'usd'})});
+        if(!res.ok) return alert('Server must implement /api/create-stripe-session');
+        const {sessionId, publishableKey} = await res.json();
+        if(!sessionId) return alert('Server error: no sessionId');
+        // load Stripe
+        const s = document.createElement('script'); s.src='https://js.stripe.com/v3/'; document.head.appendChild(s);
+        s.onload = async function(){
+          const stripe = Stripe(publishableKey || 'STRIPE_PUBLISHABLE_KEY');
+          await stripe.redirectToCheckout({sessionId});
+        }
+      }catch(err){alert('Error starting Stripe flow — implement server endpoints.');}
+    });
+
+    // Quick link from enroll button
+    document.getElementById('enrollBtn').addEventListener('click', function(e){ e.preventDefault(); document.querySelector('#classes').scrollIntoView({behavior:'smooth'}); });
+  </script>
+
+  <!--
+    -------------------- Server Examples (Node.js / Express) --------------------
+    The following is example server code you should implement (not executed on client).
+    1) Install dependencies: npm i express stripe razorpay body-parser cors
+
+    Example (save as server.js):
+
+    const express = require('express');
+    const Razorpay = require('razorpay');
+    const Stripe = require('stripe');
+    const bodyParser = require('body-parser');
+    const cors = require('cors');
+
+    const app = express();
+    app.use(cors());
+    app.use(bodyParser.json());
+
+    // load from env in production
+    const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID || 'rzp_test_xxx';
+    const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || 'rzp_secret_xxx';
+    const STRIPE_SECRET = process.env.STRIPE_SECRET || 'sk_test_xxx';
+    const STRIPE_PUBLISHABLE = process.env.STRIPE_PUBLISHABLE || 'pk_test_xxx';
+
+    const razorpay = new Razorpay({key_id: RAZORPAY_KEY_ID, key_secret: RAZORPAY_KEY_SECRET});
+    const stripe = Stripe(STRIPE_SECRET);
+
+    // Contact form endpoint
+    app.post('/api/contact', (req, res) => {
+      const {name,email,message} = req.body;
+      // TODO: save to DB or send email
+      console.log('Contact:', req.body);
+      return res.json({ok:true});
+    });
+
+    // Create Razorpay order (server)
+    app.post('/api/create-razorpay-order', async (req, res) => {
+      try{
+        const {amount,currency, receipt} = req.body;
+        const options = {amount: amount || 999900, currency: currency || 'INR', receipt: receipt || 'rcpt_1'};
+        const order = await razorpay.orders.create(options);
+        return res.json({orderId: order.id, amount: order.amount, razorpayKey: RAZORPAY_KEY_ID});
+      }catch(err){console.error(err); return res.status(500).json({error: 'order error'});}    
+    });
+
+    // Verify Razorpay payment (server) — ensure to verify signature
+    app.post('/api/verify-razorpay', (req,res)=>{
+      // Implement verification using crypto and razorpay signature
+      return res.json({ok:true});
+    });
+
+    // Create Stripe Checkout Session (server)
+    app.post('/api/create-stripe-session', async (req,res)=>{
+      const {price,currency} = req.body; // price is in cents/paise? you'll set appropriately
+      const session = await stripe.checkout.sessions.create({
+        payment_method_types: ['card'],
+        line_items: [{price_data: {currency: 'usd', product_data: {name: 'Course'}, unit_amount: price || 12900}, quantity: 1 }],
+        mode: 'payment',
+        success_url: 'https://your-site.example/success',
+        cancel_url: 'https://your-site.example/cancel',
+      });
+      res.json({sessionId: session.id, publishableKey: STRIPE_PUBLISHABLE});
+    });
+
+    app.listen(3000, ()=>console.log('Server running on 3000'));
+
+    -------------------- Important Notes --------------------
+    - DO NOT store secret keys in client code. Use environment variables on your server.
+    - Use HTTPS in production.
+    - For Razorpay, verify payment signatures server-side before fulfilling orders.
+    - For Stripe Checkout, use webhook to confirm final payment status server-side.
+    - This sample is for demo only. Test thoroughly before taking live payments.
+  -->
+
+</body>
+</html>
